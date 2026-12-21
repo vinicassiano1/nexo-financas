@@ -2,7 +2,19 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 26% 45%,#11295c55,transparent 55%),#060913;color:#f6f8ff;font:15px/1.5 'Segoe UI',sans-serif;min-height:100vh;color-scheme:dark}main{max-width:1180px;margin:auto;padding:32px 5%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:28px;letter-spacing:-1px;display:flex;gap:10px;align-items:center}small,p,label{color:#aab8d2}small{font-size:13px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.055em;line-height:1.08}em{font-style:normal;background:linear-gradient(110deg,#69e8ff,#738aff 70%,#cbadff);background-clip:text;color:transparent}h2{font-size:29px;letter-spacing:-1px}h3{font-size:18px}button,input,select,.file{font:inherit;border:1px solid #b9ccff29;background:#ffffff07;color:inherit;border-radius:13px;padding:12px 16px;min-width:0}button,.file{cursor:pointer;font-weight:550}button:hover,.file:hover{background:#486da84a;border-color:#709fff}input,select{display:block;width:100%;margin:6px 0 15px;background:#080e20;font-size:16px}label{font-size:14px}input:focus,select:focus{outline:2px solid #548fff}.primary{background:linear-gradient(110deg,#237aff,#544bea);box-shadow:0 9px 28px #1b54ff33;color:white}.primary:hover{background:#356fff}.wide{width:100%;margin:8px 0}.link{border:0;color:#91bcff;background:none;padding:7px}.gate{min-height:calc(100svh - 120px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%;padding:36px 0}.panel,dialog{background:linear-gradient(140deg,#172443c9,#0d1224eb 65%,#18182e);border:1px solid #99baff33;border-radius:24px;padding:25px;box-shadow:0 20px 60px #0002;min-width:0;overflow-wrap:anywhere}.gate .panel{padding:clamp(22px,3vw,40px)}.art{width:100%;display:block;margin:0 auto;max-height:350px}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}.hero{background:radial-gradient(circle at 90% 0,#44cdff99,transparent 45%),linear-gradient(120deg,#1746ce,#4130aa);display:flex;flex-direction:column;justify-content:center}.hero small,.hero p{color:#e2edff}.amount{font-size:clamp(27px,3.5vw,44px);letter-spacing:-.04em;margin:8px 0}.line{padding:13px 0;border-top:1px solid #ffffff13}.green{color:#5de3c0}.pink{color:#ffa6b1}nav{flex-wrap:wrap;justify-content:start;overflow:auto;margin:25px 0}nav button{white-space:nowrap}.row>*{min-width:0}.wrap{flex-wrap:wrap}dialog{width:min(440px,94%);background:#101932;color:white}dialog::backdrop{background:#020514bc;backdrop-filter:blur(7px)}progress{width:100%;accent-color:#648aff;height:11px}footer{margin:26px 0;color:#aab8d2;font-size:13px}.ring{background:conic-gradient(#5ddfff,#6d62ff var(--p),#293453 var(--p));border-radius:50%;padding:10px;flex:none}.ring b{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:#111a30}.error{color:#ffb2b2}.file{display:inline-block}
 @media(max-width:760px){main{padding:20px 4%}.gate,.grid{grid-template-columns:100%;gap:16px}.gate{padding:22px 0;min-height:0}.art{height:132px;margin-top:-12px}.gate section{text-align:center}.gate section p{display:none}h1{font-size:32px}.panel{padding:18px}nav{gap:5px}nav button{font-size:13px;flex:auto}button{padding:10px}.brand{font-size:24px}header small{font-size:12px}.ring b{width:66px;height:66px}}
-</style><main><header><b class="brand"><svg width="36" height="36" viewBox="0 0 40 40"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#65f5ff"/><stop offset=".56" stop-color="#397aff"/><stop offset="1" stop-color="#b170ff"/></linearGradient></defs><path d="M6 32V8L33 32V8" stroke="url(#blue)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Nexo</b><div id="tools"></div></header><div id="app"></div></main><dialog id="modal"></dialog>
+</style><style>
+.bars{display:flex;gap:4px;margin:18px 0 12px;background:repeating-linear-gradient(to bottom,#a0baff20 0 1px,transparent 1px 36px)}
+.bars button{flex:1;background:#101b341a;border:0;padding:0;color:#b6c4dd;font-size:13px}
+.bars button:hover,.bars button[aria-pressed=true]{color:white;background:#629fff18}
+.bars span{height:144px;display:flex;align-items:end;justify-content:center;margin-bottom:7px}
+.bars i{width:55%;border-radius:8px 8px 2px 2px;background:linear-gradient(#75bfff,#4243bd);opacity:.66}
+.bars [aria-pressed=true] i{opacity:1;background:linear-gradient(#65efff,#3970ff);box-shadow:0 0 18px #389aff55}
+.piebox{display:flex;align-items:center;gap:20px;margin:22px 0 14px;flex-wrap:wrap}
+.pie{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;margin:auto;box-shadow:0 0 28px #3970ff22}
+.pie div{border-radius:50%;width:106px;height:106px;background:#111a31;display:grid;place-content:center;text-align:center}
+.legend{flex:1 1 165px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.legend .row{font-size:14px;gap:5px}.legend section{margin:8px 0}.legend b{margin-left:16px}
+</style>
+<main><header><b class="brand"><svg width="36" height="36" viewBox="0 0 40 40"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#65f5ff"/><stop offset=".56" stop-color="#397aff"/><stop offset="1" stop-color="#b170ff"/></linearGradient></defs><path d="M6 32V8L33 32V8" stroke="url(#blue)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Nexo</b><div id="tools"></div></header><div id="app"></div></main><dialog id="modal"></dialog>
 <template id="intro"><section><h1>Seu dinheiro,<br><em>seus planos.</em></h1><p>Acompanhe o mês e veja quanto falta para cada meta.</p>
 <svg class="art" viewBox="0 0 520 350" fill="none" aria-hidden="true"><defs>
 <filter id="blur"><feGaussianBlur stdDeviation="17"/></filter>
@@ -46,17 +58,55 @@ function today(){let d=new Date();return new Date(d-d.getTimezoneOffset()*60000)
 
 const types=['Salário','Bonificação','Outra receita','Vale-alimentação','Vale-transporte','Despesa','Assinatura','Projeto','Gasto com alimentação (VA)','Gasto com transporte (VT)','Aporte'],tabs=['Resumo','Renda e vales','Despesas','Assinaturas','Projetos']
 const money=v=>hidden?'R$ ••••':(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),sum=a=>a.reduce((s,i)=>s+i.v,0)
+function active(i,m){
+  const start=i.date.slice(0,7)
+  return start===m||((i.rec||i.t===7)&&start<=m&&(!i.end||i.end>=m))
+}
+function charts(income,expenses,subscriptions,saved,free){
+  const [year,num]=month.split('-').map(Number)
+  const months=Array.from({length:6},(_,j)=>{
+    const d=new Date(year,num-6+j,1)
+    const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
+    const label=d.toLocaleString('pt-BR',{month:'short'}).replace('.','')
+    return {label,year:d.getFullYear(),value:sum(db.items.filter(i=>i.t<3&&active(i,m)))}
+  })
+  const peak=Math.max(1,...months.map(x=>x.value))
+  const slices=[['Investimentos',saved,'#9c87ff'],['Assinaturas',subscriptions,'#ffb568'],['Despesas',expenses,'#538aff'],['Sobra',Math.max(0,free),'#46dfbc']]
+  const total=income+Math.max(0,-free)
+  let angle=0
+  const stops=slices.map(([,v,c])=>{
+    const start=angle
+    angle+=360*v/(total||1)
+    return c+' '+start+'deg '+angle+'deg'
+  })
+  const pct=v=>hidden||!total?'—':(v/total).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:1})
+  return `<div class="panel"><h3>Receitas dos últimos 6 meses</h3>
+  <small>Salário, bonificações e outras receitas</small>
+  <div class="bars">${months.map(({label,year,value},j)=>`<button aria-pressed="${j===5}" data-caption="${label}/${year}" data-amount="${money(value)}" aria-label="${label} de ${year}, ${money(value)}" onclick="selectBar(this)"><span><i style="height:${hidden||!value?0:Math.max(2,144*value/peak)}px"></i></span>${label}</button>`).join('')}</div>
+  <div class="row line" aria-live="polite"><span id="barMonth">${months[5].label}/${year}</span><b id="barAmount" class="green">${money(income)}</b></div>
+  <small>Toque em uma barra para consultar o valor.</small></div>
+  <div class="panel"><h3>Destino do dinheiro</h3><small>${hidden?'Valores ocultos':free<0?'Percentuais do total destinado':total?'Percentuais da renda do mês':'Adicione uma receita ou despesa para começar.'}</small>
+  <div class="piebox"><div class="pie" aria-hidden="true" style="background:${hidden||!total?'#293453':'conic-gradient('+stops.join(',')+')'}"><div><b style="font-size:21px">${pct(Math.max(0,free))}</b><small>livre</small></div></div>
+  <div class="legend">${slices.map(([name,v,c])=>`<section><div class="row"><span><i style="background:${c}"></i>${name}</span><small>${pct(v)}</small></div><b>${money(v)}</b></section>`).join('')}</div></div>
+  ${!hidden&&free<0?`<p class="pink">Faltam ${money(-free)} para cobrir o mês.</p>`:''}
+  <small>Investimentos incluem os aportes em projetos. Os vales ficam separados.</small></div>`
+}
+function togglePrivacy(){hidden=!hidden;render()} function selectBar(button){
+  document.querySelectorAll('.bars button').forEach(b=>b.setAttribute('aria-pressed',b===button))
+  $('barMonth').textContent=button.dataset.caption
+  $('barAmount').textContent=button.dataset.amount
+}
 function render(){
-let list=db.items.filter(i=>i.date.slice(0,7)===month||((i.rec||i.t===7)&&i.date.slice(0,7)<=month&&(!i.end||i.end>=month))).sort((a,b)=>b.date.localeCompare(a.date))
+let list=db.items.filter(i=>active(i,month)).sort((a,b)=>b.date.localeCompare(a.date))
 let total=(...ts)=>sum(list.filter(i=>ts.includes(i.t))),income=total(0,1,2),spent=total(5,6),saved=total(10),free=income-spent-saved,pc=income?Math.round(saved/income*100):0
 let groups=[list.filter(i=>i.t!==7),list.filter(i=>i.t<5||i.t===8||i.t===9),list.filter(i=>i.t===5),list.filter(i=>i.t===6),list.filter(i=>i.t===7)]
 let row=(s,n)=>`<div class="row line"><span>${s}</span><b>${money(n)}</b></div>`
-tools.innerHTML=`<button onclick="hidden=!hidden;render()">${hidden?'Mostrar':'Ocultar'} valores</button> <button onclick="location.reload()">Sair</button>`
+tools.innerHTML=`<button onclick="togglePrivacy()">${hidden?'Mostrar':'Ocultar'} valores</button> <button onclick="location.reload()">Sair</button>`
 app.innerHTML=`<nav>${tabs.map((s,i)=>`<button class="${i===page?'primary':''}" onclick="page=${i};render()">${s}</button>`).join('')}</nav>
 <div class="row wrap"><h2>${page?tabs[page]:'Olá, '+esc(db.u)}</h2><input aria-label="Mês" type="month" style="width:auto;margin:0" value="${month}" onchange="if(this.value){month=this.value;render()}"><button class="primary" onclick="edit()">＋ ${['Novo lançamento','Adicionar','Nova despesa','Nova assinatura','Novo projeto'][page]}</button></div>
 ${page===0?`<div class="grid"><div class="panel hero"><span>Saldo livre do mês</span><b class="amount">${money(free)}</b><small>Após despesas, assinaturas e aportes</small></div>
 <div class="panel row"><div><p>Guardado no mês</p><h2>${money(saved)}</h2><button class="link" onclick="page=4;render()">Ver projetos →</button></div><div class="ring" style="--p:${hidden?0:Math.min(100,pc)}%"><b>${hidden||!income?'—':pc+'%'}</b></div></div>
-<div class="panel"><h3>Fluxo do mês</h3>${row('Entradas',income)+row('Despesas',total(5))+row('Assinaturas',total(6))}</div>
+${charts(income,total(5),total(6),saved,free)}<div class="panel"><h3>Fluxo do mês</h3>${row('Entradas',income)+row('Despesas',total(5))+row('Assinaturas',total(6))}</div>
 <div class="panel"><h3>Saldo dos benefícios</h3>${row('Alimentação',total(3)-total(8))+row('Transporte',total(4)-total(9))}<small>Os vales ficam separados do dinheiro livre.</small></div></div>`:'<br>'}
 <div class="panel"><h3>${['Movimentações','Receitas e uso dos vales','Gastos do mês','Cobranças do mês','Metas e prazos'][page]}</h3>
 ${page===3?row('Total mensal',total(6)):''}
@@ -88,4 +138,3 @@ let entry={id:uid||crypto.randomUUID(),t:kind,v:Math.round(f.value*100),name:f.t
 commit([...rest,entry])}}
 gate()
 </script></html>
-
