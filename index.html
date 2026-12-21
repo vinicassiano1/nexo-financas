@@ -1,0 +1,91 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexo • Finanças pessoais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 26% 45%,#11295c55,transparent 55%),#060913;color:#f6f8ff;font:15px/1.5 'Segoe UI',sans-serif;min-height:100vh;color-scheme:dark}main{max-width:1180px;margin:auto;padding:32px 5%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:28px;letter-spacing:-1px;display:flex;gap:10px;align-items:center}small,p,label{color:#aab8d2}small{font-size:13px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.055em;line-height:1.08}em{font-style:normal;background:linear-gradient(110deg,#69e8ff,#738aff 70%,#cbadff);background-clip:text;color:transparent}h2{font-size:29px;letter-spacing:-1px}h3{font-size:18px}button,input,select,.file{font:inherit;border:1px solid #b9ccff29;background:#ffffff07;color:inherit;border-radius:13px;padding:12px 16px;min-width:0}button,.file{cursor:pointer;font-weight:550}button:hover,.file:hover{background:#486da84a;border-color:#709fff}input,select{display:block;width:100%;margin:6px 0 15px;background:#080e20;font-size:16px}label{font-size:14px}input:focus,select:focus{outline:2px solid #548fff}.primary{background:linear-gradient(110deg,#237aff,#544bea);box-shadow:0 9px 28px #1b54ff33;color:white}.primary:hover{background:#356fff}.wide{width:100%;margin:8px 0}.link{border:0;color:#91bcff;background:none;padding:7px}.gate{min-height:calc(100svh - 120px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%;padding:36px 0}.panel,dialog{background:linear-gradient(140deg,#172443c9,#0d1224eb 65%,#18182e);border:1px solid #99baff33;border-radius:24px;padding:25px;box-shadow:0 20px 60px #0002;min-width:0;overflow-wrap:anywhere}.gate .panel{padding:clamp(22px,3vw,40px)}.art{width:100%;display:block;margin:0 auto;max-height:350px}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}.hero{background:radial-gradient(circle at 90% 0,#44cdff99,transparent 45%),linear-gradient(120deg,#1746ce,#4130aa);display:flex;flex-direction:column;justify-content:center}.hero small,.hero p{color:#e2edff}.amount{font-size:clamp(27px,3.5vw,44px);letter-spacing:-.04em;margin:8px 0}.line{padding:13px 0;border-top:1px solid #ffffff13}.green{color:#5de3c0}.pink{color:#ffa6b1}nav{flex-wrap:wrap;justify-content:start;overflow:auto;margin:25px 0}nav button{white-space:nowrap}.row>*{min-width:0}.wrap{flex-wrap:wrap}dialog{width:min(440px,94%);background:#101932;color:white}dialog::backdrop{background:#020514bc;backdrop-filter:blur(7px)}progress{width:100%;accent-color:#648aff;height:11px}footer{margin:26px 0;color:#aab8d2;font-size:13px}.ring{background:conic-gradient(#5ddfff,#6d62ff var(--p),#293453 var(--p));border-radius:50%;padding:10px;flex:none}.ring b{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:#111a30}.error{color:#ffb2b2}.file{display:inline-block}
+@media(max-width:760px){main{padding:20px 4%}.gate,.grid{grid-template-columns:100%;gap:16px}.gate{padding:22px 0;min-height:0}.art{height:132px;margin-top:-12px}.gate section{text-align:center}.gate section p{display:none}h1{font-size:32px}.panel{padding:18px}nav{gap:5px}nav button{font-size:13px;flex:auto}button{padding:10px}.brand{font-size:24px}header small{font-size:12px}.ring b{width:66px;height:66px}}
+</style><main><header><b class="brand"><svg width="36" height="36" viewBox="0 0 40 40"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#65f5ff"/><stop offset=".56" stop-color="#397aff"/><stop offset="1" stop-color="#b170ff"/></linearGradient></defs><path d="M6 32V8L33 32V8" stroke="url(#blue)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Nexo</b><div id="tools"></div></header><div id="app"></div></main><dialog id="modal"></dialog>
+<template id="intro"><section><h1>Seu dinheiro,<br><em>seus planos.</em></h1><p>Acompanhe o mês e veja quanto falta para cada meta.</p>
+<svg class="art" viewBox="0 0 520 350" fill="none" aria-hidden="true"><defs>
+<filter id="blur"><feGaussianBlur stdDeviation="17"/></filter>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#9deaff"/><stop offset=".22" stop-color="#307cff"/><stop offset=".65" stop-color="#2333ab"/><stop offset="1" stop-color="#a55cff"/></linearGradient>
+<g id="card"><rect width="320" height="180" rx="26" fill="url(#glass)" stroke="#bbdeff" stroke-width="1.4"/><path d="M0 120Q80 45 157 114T320 50V152Q320 180 290 180H26Q0 180 0 154Z" fill="#131971" opacity=".33"/></g></defs>
+<ellipse cx="251" cy="193" rx="202" ry="104" filter="url(#blur)" fill="#214fff" opacity=".45"/>
+<g transform="translate(115 36) rotate(12 160 90)" opacity=".5"><use href="#card"/></g>
+<g transform="translate(84 88) rotate(-12 160 90)"><use href="#card"/><path d="M29 55V26L59 55V26" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="38" r="15" fill="#fff" opacity=".56"/><circle cx="278" cy="38" r="15" fill="#fff" opacity=".75"/><path d="M25 142 C83 142 73 89 126 112 S193 65 222 89 S268 86 298 65" stroke="#79faff" stroke-width="10" filter="url(#blur)"/><path d="M25 142 C83 142 73 89 126 112 S193 65 222 89 S268 86 298 65" stroke="#9efaff" stroke-width="3"/><circle cx="298" cy="65" r="6" fill="white"/></g>
+<g transform="translate(381 242)"><circle r="55" fill="#438aff" filter="url(#blur)"/><circle r="51" fill="#10173b" stroke="url(#glass)" stroke-width="7"/><circle r="32" stroke="#5669ab" stroke-width="7"/><path d="M0 -32A32 32 0 1 1 -32 0" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/><path d="M-12 0L-4 8L13 -9" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg></section></template>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),tools=$('tools'),modal=$('modal'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const enc=new TextEncoder(),bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),base=b=>Array.from(new Uint8Array(b)).reduce((s,n)=>s+String.fromCharCode(n),'')
+const b64=b=>btoa(base(b)),random=n=>crypto.getRandomValues(new Uint8Array(n)),sub=crypto.subtle
+let db,key,salt,id,raw,page=0,hidden=false,month
+async function derive(pass,s){let k=await sub.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return sub.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(s)},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function save(next){
+let iv=random(12),payload=JSON.stringify({salt,iv:b64(iv),data:b64(await sub.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(next))))})
+if(localStorage.getItem(id)!==raw)throw Error('O perfil mudou em outra aba. Reabra o Nexo.')
+localStorage.setItem(id,payload);raw=payload;db=next}
+function gate(create=!Object.keys(localStorage).some(k=>k.startsWith('nexo1:'))){
+tools.innerHTML='<small>◇ &nbsp; Cofre neste navegador</small>'
+app.innerHTML='<div class="gate">'+$('intro').innerHTML+`<form class="panel" id="auth"><h2>${create?'Criar perfil':'Entrar no Nexo'}</h2><p>${create?'Comece com todos os valores zerados.':'Desbloqueie seu planejamento.'}</p>
+<label>Usuário<input name="user" autocomplete="username" required maxlength="40" placeholder="Seu nome de usuário"></label>
+<label>Senha<input name="pass" type="password" required autocomplete="off" minlength="10" placeholder="Pelo menos 10 caracteres"></label>
+${create?'<label>Confirme a senha<input name="repeat" type="password" required autocomplete="off"></label><small>Use uma senha exclusiva. Sem ela, não há como recuperar o cofre.</small>':''}
+<div class="error" id="err" role="alert"></div><button class="wide primary">${create?'Criar perfil':'Entrar'} &nbsp; →</button><div class="center"><button type="button" class="link" onclick="gate(${!create})">${create?'Já tenho perfil · Entrar':'Criar novo perfil'}</button><br><label class="file">Restaurar backup<input hidden style="display:none" type="file" accept=".json" onchange="restore(this)"></label></div></form></div>`
+$('auth').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),u=f.get('user').trim(),p=f.get('pass');if(!u||create&&p!==f.get('repeat'))return $('err').textContent='Confira o usuário e a confirmação da senha.'
+e.submitter.disabled=true
+try{id='nexo1:'+u.toLowerCase();raw=localStorage.getItem(id)
+if(create&&raw)return $('err').textContent='Usuário já cadastrado neste navegador.'
+let vault=JSON.parse(raw);salt=create?b64(random(16)):vault.salt;key=await derive(p,salt)
+if(create)await save({u,items:[]});else db=JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:bytes(vault.iv)},key,bytes(vault.data))))
+month=today().slice(0,7);render()
+}catch{$('err').textContent=create?'Não foi possível salvar no navegador.':'Confira o usuário, a senha e se está no navegador correto.'}finally{e.submitter.disabled=false}}}
+async function restore(input){try{let v=JSON.parse(await input.files[0].text()),k='nexo1:'+v.user.trim().toLowerCase()
+if(localStorage.getItem(k))return alert('Já existe um perfil com esse nome. Restaure em outro navegador para evitar sobrescrever dados.')
+if(!v.data||!v.iv||!v.salt||!v.user.trim())throw Error()
+localStorage.setItem(k,JSON.stringify({salt:v.salt,data:v.data,iv:v.iv}));gate(false);$('auth').elements.user.value=v.user}catch{alert('Erro ao restaurar o arquivo.')}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({user:db.u,...JSON.parse(raw)})],{type:'application/json'}));a.download='Nexo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function today(){let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+
+const types=['Salário','Bonificação','Outra receita','Vale-alimentação','Vale-transporte','Despesa','Assinatura','Projeto','Gasto com alimentação (VA)','Gasto com transporte (VT)','Aporte'],tabs=['Resumo','Renda e vales','Despesas','Assinaturas','Projetos']
+const money=v=>hidden?'R$ ••••':(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),sum=a=>a.reduce((s,i)=>s+i.v,0)
+function render(){
+let list=db.items.filter(i=>i.date.slice(0,7)===month||((i.rec||i.t===7)&&i.date.slice(0,7)<=month&&(!i.end||i.end>=month))).sort((a,b)=>b.date.localeCompare(a.date))
+let total=(...ts)=>sum(list.filter(i=>ts.includes(i.t))),income=total(0,1,2),spent=total(5,6),saved=total(10),free=income-spent-saved,pc=income?Math.round(saved/income*100):0
+let groups=[list.filter(i=>i.t!==7),list.filter(i=>i.t<5||i.t===8||i.t===9),list.filter(i=>i.t===5),list.filter(i=>i.t===6),list.filter(i=>i.t===7)]
+let row=(s,n)=>`<div class="row line"><span>${s}</span><b>${money(n)}</b></div>`
+tools.innerHTML=`<button onclick="hidden=!hidden;render()">${hidden?'Mostrar':'Ocultar'} valores</button> <button onclick="location.reload()">Sair</button>`
+app.innerHTML=`<nav>${tabs.map((s,i)=>`<button class="${i===page?'primary':''}" onclick="page=${i};render()">${s}</button>`).join('')}</nav>
+<div class="row wrap"><h2>${page?tabs[page]:'Olá, '+esc(db.u)}</h2><input aria-label="Mês" type="month" style="width:auto;margin:0" value="${month}" onchange="if(this.value){month=this.value;render()}"><button class="primary" onclick="edit()">＋ ${['Novo lançamento','Adicionar','Nova despesa','Nova assinatura','Novo projeto'][page]}</button></div>
+${page===0?`<div class="grid"><div class="panel hero"><span>Saldo livre do mês</span><b class="amount">${money(free)}</b><small>Após despesas, assinaturas e aportes</small></div>
+<div class="panel row"><div><p>Guardado no mês</p><h2>${money(saved)}</h2><button class="link" onclick="page=4;render()">Ver projetos →</button></div><div class="ring" style="--p:${hidden?0:Math.min(100,pc)}%"><b>${hidden||!income?'—':pc+'%'}</b></div></div>
+<div class="panel"><h3>Fluxo do mês</h3>${row('Entradas',income)+row('Despesas',total(5))+row('Assinaturas',total(6))}</div>
+<div class="panel"><h3>Saldo dos benefícios</h3>${row('Alimentação',total(3)-total(8))+row('Transporte',total(4)-total(9))}<small>Os vales ficam separados do dinheiro livre.</small></div></div>`:'<br>'}
+<div class="panel"><h3>${['Movimentações','Receitas e uso dos vales','Gastos do mês','Cobranças do mês','Metas e prazos'][page]}</h3>
+${page===3?row('Total mensal',total(6)):''}
+${groups[page].map(i=>{
+let goal=i.t===7,dep=db.items.filter(d=>d.ref===i.id&&d.date.slice(0,7)<=month),acc=sum(dep)+i.start,remaining=Math.max(0,i.v-acc),months=Math.max(1,1+(Number(i.dead?.slice(0,4))-Number(month.slice(0,4)))*12+Number(i.dead?.slice(5))-Number(month.slice(5)))
+return `<div class="line"><div class="row wrap"><div><b>${esc(i.t===10?'Aporte · '+db.items.find(g=>g.id===i.ref)?.name:i.name)}</b><br><small>${types[i.t]} · ${goal?'até '+i.dead.split('-').reverse().join('/'):i.rec?'todo mês, dia '+i.date.slice(-2):i.date.split('-').reverse().join('/')}</small></div><b class="${i.t<5?'green':i.t===5||i.t===6?'pink':''}">${goal?money(acc)+' / ':''}${money(i.v)}</b><button onclick="edit('${i.id}')">Editar</button></div>
+${goal?`<progress max="${i.v}" value="${hidden?0:acc}"></progress><div class="row wrap"><small>${remaining?'Faltam '+money(remaining)+' · '+money(Math.ceil(remaining/months))+' por mês':'Meta alcançada!'}</small><button class="primary" onclick="edit(null,'${i.id}')">＋ Aporte</button></div>`:''}</div>`}).join('')||'<p>Nenhum registro neste mês.</p>'}</div>
+<footer class="row wrap"><span>Dados apenas neste navegador. Faça backup antes de limpar os dados ou mudar de aparelho.</span><button onclick="backup()">Baixar backup</button></footer>`
+document.querySelector('nav .primary').scrollIntoView({block:'nearest',inline:'nearest'})}
+function edit(uid,ref){
+let i=db.items.find(x=>x.id===uid)||{},t=i.t??(ref?10:[0,0,5,6,7][page]),goal=t===7
+let amount=(name,v,min=1)=>`<input type="number" required step=".01" min="${min/100}" max="999999999" placeholder="0,00" name="${name}" value="${v==null?'':v/100}">`
+modal.innerHTML=`<form id="editor"><div class="row"><h3>${uid?'Editar':goal?'Novo projeto':ref?'Novo aporte':'Novo lançamento'}</h3><button type="button" onclick="modal.close()">✕</button></div>
+${!uid&&!ref&&!goal?`<label>Tipo<select name="type" id="kind">${types.map((s,j)=>[7,10].includes(j)?'':`<option value="${j}" ${j===t?'selected':''}>${s}</option>`).join('')}</select></label>`:'<p>'+types[t]+'</p>'}
+${t===10?'':'<label>Nome<input name="title" maxlength="70" placeholder="Descrição" value="'+esc(i.name||'')+'" '+(goal?'required':'')+'></label>'}
+<label>${goal?'Meta':'Valor'} (R$)${amount('value',i.v)}</label>
+<label>${goal?'Início':'Data'}<input type="date" required name="date" value="${i.date||(today().startsWith(month)?today():month+'-01')}" ${t===10?'min="'+db.items.find(g=>g.id===(ref||i.ref)).date+'"':''}></label>
+${goal?`<label>Já guardado antes do projeto (R$)${amount('start',i.start??0,0)}</label><label>Prazo<input type="month" required name="dead" value="${i.dead||''}"></label>`:t===10?'':`<label><input style="width:auto;display:inline" type="checkbox" name="rec" ${(i.rec??[0,3,4,6].includes(t))?'checked':''}> Repetir mensalmente</label><label style="display:block">Último mês (opcional)<input type="month" name="end" value="${i.end||''}"></label><small>Alterações valem para toda a série.</small>`}
+<button class="primary wide">Salvar</button>${uid?'<button type="button" class="link error" id="del">Excluir</button>':''}</form>`
+modal.showModal()
+let form=$('editor')
+if($('kind'))$('kind').onchange=e=>form.elements.rec.checked=[0,3,4,6].includes(+e.target.value)
+async function commit(items){try{await save({...db,items});modal.close();render()}catch(e){alert('Não foi possível salvar. '+e.message)}}
+let rest=db.items.filter(x=>x.id!==uid)
+if(uid)$('del').onclick=()=>{if(rest.some(x=>x.ref===uid))return alert('Exclua primeiro os aportes no Resumo.');if(confirm('Excluir este registro e todas as suas repetições?'))commit(rest)}
+form.onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(form)),date=f.date,m=date.slice(0,7),kind=+(f.type??t)
+if(f.dead<m||f.rec&&f.end&&f.end<m||goal&&uid&&rest.some(x=>x.ref===uid&&x.date<date))return alert('Confira o início, o prazo e as datas dos aportes.')
+let entry={id:uid||crypto.randomUUID(),t:kind,v:Math.round(f.value*100),name:f.title?.trim()||types[kind],date,rec:!!f.rec,end:f.rec?f.end:'',dead:f.dead,start:Math.round((f.start||0)*100),ref:ref||i.ref}
+commit([...rest,entry])}}
+gate()
+</script></html>
+
