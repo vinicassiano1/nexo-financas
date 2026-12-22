@@ -37,6 +37,11 @@
 nav button:nth-child(2):not(.primary){color:var(--in)}
 nav button:nth-child(3):not(.primary),nav button:nth-child(4):not(.primary){color:#ff788c}
 @media(max-width:600px){.stats .panel:before{display:none}.stats .panel{border-radius:16px}.flow button{font-size:10px}}
+</style><style>
+.due,.comparison{margin:16px 0;padding:18px 22px}.due{border-color:#ff526c85;background:linear-gradient(110deg,#351729,#11172d)}
+.track{height:8px;background:#ffffff11;border-radius:8px;margin:6px 0 12px;overflow:hidden}.track div{height:100%;border-radius:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.filters button{padding:9px 12px;font-size:14px}
+#second{border:1px solid #487caa;border-radius:14px;padding:12px;margin-bottom:10px}
 </style><main><header><b class="brand"><svg width="36" height="36" viewBox="0 0 40 40"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#65f5ff"/><stop offset=".56" stop-color="#397aff"/><stop offset="1" stop-color="#b170ff"/></linearGradient></defs><path d="M6 32V8L33 32V8" stroke="url(#blue)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Nexo</b><div id="tools"></div></header><div id="app"></div></main><dialog id="modal"></dialog>
 <template id="intro"><section><h1>Seu dinheiro,<br><em>seus planos.</em></h1><p>Acompanhe o mês e veja quanto falta para cada meta.</p>
 <svg class="art" viewBox="0 0 520 350" fill="none" aria-hidden="true"><defs>
@@ -91,7 +96,7 @@ function charts(income,expenses,subscriptions,saved,free){
     const d=new Date(year,num-6+j,1)
     const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
     const label=d.toLocaleString('pt-BR',{month:'short'}).replace('.','')
-    return {label,year:d.getFullYear(),value:sum(db.items.filter(i=>i.t<3&&active(i,m)))}
+    return {label,year:d.getFullYear(),value:sum(db.items.filter(i=>i.t<3&&shown(i,m)))}
   })
   const peak=Math.max(1,...months.map(x=>x.value))
   const slices=[['Investimentos',saved,'#9c87ff'],['Assinaturas',subscriptions,'#ff904d'],['Despesas',expenses,'#ff526c'],['Sobra',Math.max(0,free),'#32ffac']]
@@ -112,7 +117,7 @@ function charts(income,expenses,subscriptions,saved,free){
   <div class="piebox"><div class="pie" aria-hidden="true" style="background:${hidden||!total?'#293453':'conic-gradient('+stops.join(',')+')'}"><div><b style="font-size:21px">${pct(Math.max(0,free))}</b><small>livre</small></div></div>
   <div class="legend">${slices.map(([name,v,c])=>`<section><div class="row"><span><i style="background:${c}"></i>${name}</span><small>${pct(v)}</small></div><b>${money(v)}</b></section>`).join('')}</div></div>
   ${!hidden&&free<0?`<p class="pink">Faltam ${money(-free)} para cobrir o mês.</p>`:''}
-  <small>Investimentos incluem reservas e aportes previstos ou confirmados. Os vales ficam separados.</small></div>`
+  <small>Investimentos incluem reservas e aportes. Os vales ficam separados.</small></div>`
 }
 function togglePrivacy(){hidden=!hidden;render()} function selectBar(button){
   document.querySelectorAll('.bars button').forEach(b=>b.setAttribute('aria-pressed',b===button))
@@ -126,8 +131,8 @@ const category=i=>i.t===6?'Assinaturas':i.category||'Outros'
 const balance=g=>g.start+sum(db.items.filter(d=>d.ref===g.id&&d.date.slice(0,7)<=month&&done(d,d.date.slice(0,7))))
 const go=n=>{page=n;render();window.scrollTo(0,0)}
 async function update(next){try{await save(next);modal.close();render()}catch(e){alert(e.message)}}
-function statusChange(id){
- update({...db,items:db.items.map(i=>i.id===id?{...i,states:{...i.states,[month]:!done(i)}}:i)})
+function statusChange(id,m=month){
+ update({...db,items:db.items.map(i=>i.id===id?{...i,states:{...i.states,[m]:!done(i,m)}}:i)})
 }
 function shift(n){let [y,m]=month.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function planning(plan){
@@ -147,7 +152,7 @@ function dashboard(list,income,spent,saved,free,row,plan){
  const cash=(...t)=>sum(confirmed.filter(i=>t.includes(i.t)))
  const rec=cash(0,1,2),paid=cash(5,6),held=cash(10,11)
  const target=Math.round(income*(plan.rate||0)/100),gap=Math.max(0,target-saved)
- const subs=m=>db.items.filter(i=>i.t===6&&active(i,m))
+ const subs=m=>db.items.filter(i=>i.t===6&&shown(i,m))
  const heading=(name,n,label)=>`<div class="row"><h3>${name}</h3><button class="link" onclick="go(${n})">${label} ↗</button></div>`
  const card=(label,v,desc,cls)=>`<div class="panel"><small>${label}</small><strong class="${cls}">${money(v)}</strong><small>${desc}</small></div>`
  const meter=(label,v,max)=>`<div class="line"><div class="row wrap"><b>${esc(label)}</b><small class="${!hidden&&v>max?'pink':''}">${money(v)} / ${money(max)} ${hidden||!max?'':' · '+Math.round(100*v/max)+'%'}</small></div><progress value="${hidden?0:v}" max="${max||1}"></progress></div>`
@@ -158,7 +163,7 @@ function dashboard(list,income,spent,saved,free,row,plan){
  return {v}
  }))+goals.reduce((v,g)=>v+balance(g),0)
  const data=Array.from({length:6},(_,j)=>{
- const m=shift(j-2),a=db.items.filter(i=>active(i,m))
+ const m=shift(j-2),a=db.items.filter(i=>shown(i,m))
  return [m,sum(a.filter(i=>i.t<3)),sum(a.filter(i=>[5,6].includes(i.t)))]
  })
  const max=Math.max(1,...data.flatMap(a=>a.slice(1)))
@@ -166,38 +171,85 @@ function dashboard(list,income,spent,saved,free,row,plan){
  let pos=0
  const stops=parts.map(([,v,c])=>c+' '+pos+'% '+(pos+=100*v/spent)+'%')
  return `<div class="stats">${card('Saldo do mês',free,'Confirmado · '+money(rec-paid-held),hidden?'':free<0?'pink':'green')}${card('Receitas em dinheiro',income,'Recebido · '+money(rec),'green')}${card('Despesas em dinheiro',spent,'Pago · '+money(paid),'pink')}${card('Total reservado',reserve,'Acumulado em metas e reservas','purple')}</div>
- <small>O saldo do mês inclui previsões e desconta os aportes e as reservas.</small>
+ <small>${actualOnly?'Exibindo somente lançamentos confirmados.':'Os totais incluem lançamentos confirmados e previstos.'} Toque no status de um lançamento para alterá-lo.</small>
  <div class="grid">
- <div class="panel"><h3>Fluxo financeiro</h3><small class="green">● Receitas</small>　<small class="pink">● Despesas</small><p>Inclui previsões e repetições mensais.</p>
+ <div class="panel"><h3>Fluxo financeiro</h3><small class="green">● Receitas</small>　<small class="pink">● Despesas</small><p>${actualOnly?'Somente valores confirmados.':'Inclui previsões e repetições mensais.'}</p>
  <div class="bars flow">${data.map(([m,a,b])=>`<button aria-pressed="${month===m}" onclick="month='${m}';render()"><span>${[a,b].map(v=>`<i style="height:${hidden||!v?0:Math.max(2,v/max*144)}px"></i>`).join('')}</span>${m.slice(5)}/${m.slice(2,4)}</button>`).join('')}</div><small>Selecione uma coluna para abrir o mês.</small></div>
  <div class="panel">${heading('Distribuição de gastos',2,'Despesas')}
  <div class="piebox"><div class="pie" style="background:${hidden||!spent?'#293453':'conic-gradient('+stops.join(',')+')'}"><div><small>Gastos</small><b style="font-size:12px">${money(spent)}</b></div></div>
  <div class="legend">${parts.map(([c,v,col])=>`<div class="row wrap"><span><i style="background:${col}"></i>${c}</span><b>${money(v)}</b></div>`).join('')||'Sem gastos no mês.'}</div></div></div>
  <div class="panel">${heading('Seu orçamento do mês',5,'Ajustar')}<p>${plan.rate?'Meta de '+(hidden?'••':plan.rate)+'% da renda em dinheiro':'Defina uma meta de reserva.'}</p>
- ${row('Reserva planejada',target)+row('Já destinado',held)+row('Falta destinar',Math.max(0,target-held))+row('Benefícios previstos',sum(list.filter(i=>[3,4].includes(i.t))))}
- <div class="${!hidden&&free-gap<0?'pink':'green'}">${row('Livre após meta e previsões',free-gap)}</div></div>
+ ${row('Reserva planejada',target)+row('Já destinado',held)+row('Falta destinar',Math.max(0,target-held))+row('Benefícios do mês',sum(list.filter(i=>[3,4].includes(i.t))))}
+ <div class="${!hidden&&free-gap<0?'pink':'green'}">${row('Livre após meta',free-gap)}</div></div>
  <div class="panel">${heading('Metas de compra',4,'Todas')}${goals.slice(0,4).map(g=>meter(g.name,balance(g),g.v)).join('')||'<p>Crie um projeto para acompanhar o progresso.</p>'}</div>
- <div class="panel bills">${heading('Assinaturas',3,'Gerenciar')}${row('Neste mês',sum(subs(month)))+row('Próximo mês',sum(subs(shift(1))))}Serviços ativos · ${subs(month).length}</div>
+ <div class="panel bills">${heading('Assinaturas',3,'Gerenciar')}${row('Neste mês',sum(subs(month)))+row('Próximo mês',sum(subs(shift(1))))}${actualOnly?"Pagamentos confirmados":"Serviços ativos"} · ${subs(month).length}</div>
  <div class="panel">${heading('Limites por categoria',5,'Editar')}${limits.map(([c,v])=>meter(c,sum(list.filter(i=>i.t===5&&category(i)===c)),v)).join('')||'<p>Escolha quanto gastar em cada categoria.</p>'}</div>
  ${charts(income,spent-sum(subs(month)),sum(subs(month)),saved,free)}
- <div class="panel"><h3>Reservas do mês</h3>${row('Confirmadas',held)+row('Previstas',saved-held)}<button class="link" onclick="edit(null,null,11)">＋ Reserva mensal</button></div>`
+ <div class="panel"><h3>Reservas do mês</h3>${row('Confirmadas',held)+(actualOnly?'':row('Previstas',saved-held))}<button class="link" onclick="edit(null,null,11)">＋ Reserva mensal</button></div>`
 }
 
 
+let actualOnly=false
+const shown=(i,m)=>active(i,m)&&(!actualOnly||i.t===7||done(i,m))
+const dueDay=(i,m)=>Math.min(i.payDay||+i.date.slice(-2),new Date(+m.slice(0,4),+m.slice(5),0).getDate())
+function comparison(){
+ const all=db.items.filter(i=>active(i,month))
+ const net=items=>sum(items.filter(i=>i.t<3))-sum(items.filter(i=>[5,6,10,11].includes(i.t)))
+ const values=[net(all.filter(i=>done(i))),net(all)]
+ const max=Math.max(1,...values.map(Math.abs))
+ return `<section class="panel comparison"><div class="row wrap"><h3>Saldo do mês</h3><small>Após gastos, reservas e aportes</small></div>${values.map((v,j)=>`<div class="row wrap"><span>${j?'Com previsões':'Confirmado'}</span><b class="${hidden?'':v<0?'pink':'green'}">${money(v)}</b></div><div class="track"><div style="width:${hidden?0:100*Math.abs(v)/max}%;background:${v<0?'var(--out)':j?'#719bff':'var(--in)'}"></div></div>`).join('')}</section>`
+}
+function dueToday(){
+ const date=today(),m=date.slice(0,7)
+ return db.items.filter(i=>i.t===6&&active(i,m)&&!done(i,m)&&dueDay(i,m)===+date.slice(-2))
+}
+function notices(){
+ const bills=dueToday()
+ return bills.length?`<section class="panel due"><h3>Vence hoje · ${today().split('-').reverse().join('/')}</h3>${bills.map(i=>`<div class="row wrap line"><span>Hoje é dia de pagar <b>${esc(i.name)}</b></span><b class="pink">${money(i.v)}</b><button onclick="statusChange('${i.id}',today().slice(0,7))">Marcar como paga</button></div>`).join('')}</section>`:''
+}
+let lastDay=today()
+function checkDay(){
+ if(db&&$('alerts')&&lastDay!==today()){
+ lastDay=today();$('alerts').innerHTML=notices()
+ }
+}
+setInterval(checkDay,30000)
+document.addEventListener('visibilitychange',checkDay)
+function calendarFile(){
+ const start=today().slice(0,7),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nexo//Assinaturas//PT']
+ for(let j=0;j<12;j++){
+ const d=new Date(+start.slice(0,4),+start.slice(5)-1+j,1)
+ const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
+ for(const i of db.items.filter(i=>i.t===6&&active(i,m)&&!done(i,m))){
+ const day=m+'-'+String(dueDay(i,m)).padStart(2,'0')
+ if(day<today())continue
+ const name=i.name.replace(/[\\,;]/g,c=>'\\'+c).replace(/[\r\n]/g,' ')
+ lines.push('BEGIN:VEVENT','UID:'+i.id+'-'+m+'@nexo.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART:'+day.replaceAll('-','')+'T090000','SUMMARY:Pagar '+name,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Pagar '+name,'TRIGGER:PT0S','END:VALARM','END:VEVENT')
+ }
+ }
+ if(lines.length===3)return alert('Nenhuma cobrança pendente nos próximos 12 meses.')
+ lines.push('END:VCALENDAR')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar'}))
+ a.download='Nexo-assinaturas.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
 function render(){
-let list=db.items.filter(i=>active(i,month)).sort((a,b)=>b.date.slice(-2).localeCompare(a.date.slice(-2)))
+let list=db.items.filter(i=>shown(i,month)).sort((a,b)=>dueDay(b,month)-dueDay(a,month))
 let total=(...ts)=>sum(list.filter(i=>ts.includes(i.t))),income=total(0,1,2),spent=total(5,6),saved=total(10,11),free=income-spent-saved,pc=income?Math.round(saved/income*100):0
 let plan=db.plans?.[month]||{};let groups=[list.filter(i=>i.t!==7),list.filter(i=>i.t<5||i.t===8||i.t===9),list.filter(i=>i.t===5),list.filter(i=>i.t===6),list.filter(i=>i.t===7)]
 let row=(s,n)=>`<div class="row line"><span>${s}</span><b>${money(n)}</b></div>`
 tools.innerHTML=`<button onclick="togglePrivacy()">${hidden?'Mostrar':'Ocultar'} valores</button> <button onclick="signOut()">Sair</button>`
 app.innerHTML=`<nav>${tabs.map((s,i)=>`<button class="${i===page?'primary':''}" onclick="go(${i})">${["◈","↗","↘","▣","◎","▥","⚙"][i]}　${s}</button>`).join('')}</nav>
 <div class="row wrap"><h2>${page?tabs[page]:'Olá, '+esc(db.u)}</h2><input aria-label="Mês" type="month" style="width:auto;margin:0" value="${month}" onchange="if(this.value){month=this.value;render()}"><button class="primary" ${page>4?"hidden":""} onclick="edit()">＋ ${['Novo lançamento','Adicionar','Nova despesa','Nova assinatura','Novo projeto'][page]}</button></div>
+<div id="alerts" aria-live="polite">${notices()}</div>
+${page<4?`<div class="filters"><button aria-pressed="${!actualOnly}" class="${actualOnly?'':'primary'}" onclick="actualOnly=false;render()">Com previsões</button><button aria-pressed="${actualOnly}" class="${actualOnly?'primary':''}" onclick="actualOnly=true;render()">Só confirmados</button></div>`:''}
+${page===0?comparison():''}
 ${page===0?dashboard(list,income,spent,saved,free,row,plan)+`<div class="panel"><h3>Saldo dos benefícios</h3>${row('Alimentação',total(3)-total(8))+row('Transporte',total(4)-total(9))}<small>Os vales ficam separados do dinheiro livre.</small></div></div>`:'<br>'}
-${page===5?planning(plan):page===6?`<div class="panel"><h3>Perfil local · ${esc(db.u)}</h3><p>Os dados ficam neste navegador. Guarde o backup e sua senha em locais seguros. Para restaurar, saia do perfil e escolha Restaurar backup.</p><button onclick="togglePrivacy()">${hidden?"Mostrar":"Ocultar"} valores</button> <button onclick="signOut()">Sair</button><p>Versão 1.3</p></div>`:`<div class="panel ${page===3?'bills':''}"><h3>${['Últimos lançamentos','Receitas e uso dos vales','Gastos do mês','Cobranças do mês','Metas e prazos'][page]}</h3>
-${page===3?row('Total mensal',total(6)):''}
+${page===5?planning(plan):page===6?`<div class="panel"><h3>Perfil local · ${esc(db.u)}</h3><p>Os dados ficam neste navegador. Guarde o backup e sua senha em locais seguros. Para restaurar, saia do perfil e escolha Restaurar backup.</p><button onclick="togglePrivacy()">${hidden?"Mostrar":"Ocultar"} valores</button> <button onclick="signOut()">Sair</button><p>Versão 1.4</p></div>`:`<div class="panel ${page===3?'bills':''}"><h3>${['Últimos lançamentos','Receitas e uso dos vales','Gastos do mês','Cobranças do mês','Metas e prazos'][page]}</h3>
+${page===3?row('Total mensal',total(6))+'<details><summary>Lembretes na agenda</summary><p>Para receber avisos com o Nexo fechado, importe o arquivo na sua agenda e ative os alertas. Inclui cobranças pendentes a partir de hoje por 12 meses, às 9h. O arquivo contém nomes e datas e não acompanha mudanças posteriores.</p><button onclick="calendarFile()">Baixar agenda (.ics)</button></details>':''}
 ${groups[page].map(i=>{
 let goal=i.t===7,dep=db.items.filter(d=>d.ref===i.id&&d.date.slice(0,7)<=month),acc=goal?balance(i):0,remaining=Math.max(0,i.v-acc),months=Math.max(1,1+(Number(i.dead?.slice(0,4))-Number(month.slice(0,4)))*12+Number(i.dead?.slice(5))-Number(month.slice(5)))
-return `<div class="line"><div class="row wrap trans"><div><b>${esc(i.t===10?'Aporte · '+db.items.find(g=>g.id===i.ref)?.name:i.name)}</b><br><small>${i.t===5?esc(category(i)):types[i.t]} · ${goal?'até '+i.dead.split('-').reverse().join('/'):i.rec?'mensal · dia '+Math.min(+i.date.slice(-2),new Date(+month.slice(0,4),+month.slice(5),0).getDate()):i.date.split('-').reverse().join('/')}</small></div>${goal?"":`<button title="Alternar confirmação deste mês" class="badge ${done(i)?"":"pending"}" onclick="statusChange('${i.id}')">${done(i)?"✓ Confirmado":"○ Previsto"}</button>`}<b class="${i.t<5?'green':[5,6,8,9].includes(i.t)?'pink':'purple'}">${i.t<5?"+ ":[5,6,8,9].includes(i.t)?"− ":""}${goal?money(acc)+' / ':''}${money(i.v)}</b><button onclick="edit('${i.id}')">Editar</button></div>
+return `<div class="line"><div class="row wrap trans"><div><b>${esc(i.t===10?'Aporte · '+db.items.find(g=>g.id===i.ref)?.name:i.name)}</b><br><small>${i.t===5?esc(category(i)):types[i.t]} · ${goal?'até '+i.dead.split('-').reverse().join('/'):i.rec?'mensal · dia '+Math.min(i.payDay||+i.date.slice(-2),new Date(+month.slice(0,4),+month.slice(5),0).getDate()):i.date.split('-').reverse().join('/')}</small></div>${goal?"":`<button title="Alternar confirmação deste mês" class="badge ${done(i)?"":"pending"}" onclick="statusChange('${i.id}')">${done(i)?"✓ Confirmado":"○ Previsto"}</button>`}<b class="${i.t<5?'green':[5,6,8,9].includes(i.t)?'pink':'purple'}">${i.t<5?"+ ":[5,6,8,9].includes(i.t)?"− ":""}${goal?money(acc)+' / ':''}${money(i.v)}</b><button onclick="edit('${i.id}')">Editar</button></div>
 ${goal?`<progress max="${i.v}" value="${hidden?0:acc}"></progress><div class="row wrap"><small>${remaining?'Faltam '+money(remaining)+' · '+money(Math.ceil(remaining/months))+' por mês':'Meta alcançada!'}</small><button class="primary" onclick="edit(null,'${i.id}')">＋ Aporte</button></div>`:''}</div>`}).join('')||'<p>Nenhum registro neste mês.</p>'}</div>`}
 <footer class="row wrap"><span>Dados apenas neste navegador. Faça backup antes de limpar os dados ou mudar de aparelho.</span><button onclick="backup()">Baixar backup</button></footer>`
 document.querySelector('nav .primary').scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -208,20 +260,53 @@ modal.innerHTML=`<form id="editor"><div class="row"><h3>${uid?'Editar':goal?'Nov
 ${!uid&&!ref&&!goal?`<label>Tipo<select name="type" id="kind">${types.map((s,j)=>[7,10].includes(j)?'':`<option value="${j}" ${j===t?'selected':''}>${s}</option>`).join('')}</select></label>`:'<p>'+types[t]+'</p>'}
 ${t===10?'':'<label>Nome<input name="title" maxlength="70" placeholder="Descrição" value="'+esc(i.name||'')+'" '+(goal?'required':'')+'></label>'}
 <label id="catField" ${t===5?'':'hidden'}>Categoria<select name="category">${cats.map(c=>`<option ${c===category(i)?'selected':''}>${c}</option>`).join('')}</select></label>
+${!uid&&!ref&&!goal?'<label id="payField" '+(t===0?'':'hidden')+'>Pagamento do salário<select name="pay"><option value="single">Pagamento único ou mensal</option><option value="twice">Quinzenal · duas vezes ao mês</option></select></label>':''}
 ${goal||uid?'':'<label>Status inicial<select name="status"><option>Confirmado</option><option>Previsto</option></select></label>'}
-<label>${goal?'Meta':'Valor'} (R$)${amount('value',i.v)}</label>
-<label>${goal?'Início':'Data'}<input type="date" required name="date" value="${i.date||(today().startsWith(month)?today():month+'-01')}" ${t===10?'min="'+db.items.find(g=>g.id===(ref||i.ref)).date+'"':''}></label>
+<label><span id="firstValue">${goal?'Meta':'Valor'}</span> (R$)${amount('value',i.v)}</label>
+<label><span id="firstDate">${goal?'Início':'Data'}</span><input type="date" required name="date" value="${i.date||(today().startsWith(month)?today():month+'-01')}" ${t===10?'min="'+db.items.find(g=>g.id===(ref||i.ref)).date+'"':''}></label>
+${!uid&&!ref&&!goal?`<div id="second" hidden><label>2ª quinzena (R$)${amount('secondValue',null)}</label><label>Dia do segundo pagamento<input type="number" min="2" max="31" required name="secondDay"></label><label>Status da 2ª quinzena<select name="secondStatus"><option>Previsto</option><option>Confirmado</option></select></label><small>Informe o valor de cada parcela. Cada parcela será um lançamento mensal independente. Se já recebe salário mensal cadastrado, encerre a série anterior para evitar duplicidade. Nos meses mais curtos, o pagamento cai no último dia disponível.</small></div>`:''}
 ${goal?`<label>Já guardado antes do projeto (R$)${amount('start',i.start??0,0)}</label><label>Prazo<input type="month" required name="dead" value="${i.dead||''}"></label>`:t===10?'':`<label><input style="width:auto;display:inline" type="checkbox" name="rec" ${(i.rec??[0,3,4,6,11].includes(t))?'checked':''}> Repetir mensalmente</label><label style="display:block">Último mês (opcional)<input type="month" name="end" value="${i.end||''}"></label><small>Alterações valem para toda a série. As repetições começam como previstas. Toque no status para confirmar cada mês.</small>`}
 <button class="primary wide">Salvar</button>${uid?'<button type="button" class="link error" id="del">Excluir</button>':''}</form>`
 modal.showModal()
 let form=$('editor')
-if($('kind'))$('kind').onchange=e=>{form.elements.rec.checked=[0,3,4,6,11].includes(+e.target.value);$('catField').hidden=+e.target.value!==5}
+if($('kind')){
+ const el=form.elements
+ function frequency(){
+ const salary=el.type.value==='0',twice=salary&&el.pay.value==='twice'
+ $('payField').hidden=!salary
+ $('second').hidden=!twice
+ el.secondDay.disabled=el.secondValue.disabled=!twice
+ $('firstValue').textContent=twice?'1ª quinzena':'Valor'
+ $('firstDate').textContent=twice?'Data do primeiro pagamento':'Data'
+ el.rec.disabled=twice
+ if(twice){el.rec.checked=true;el.status.value='Previsto';el.date.value=el.date.value.slice(0,7)+'-05';el.secondDay.value=20}
+ }
+ el.pay.onchange=frequency
+ el.type.onchange=e=>{
+ el.rec.checked=[0,3,4,6,11].includes(+e.target.value)
+ $('catField').hidden=+e.target.value!==5
+ el.status.value=+e.target.value===6?'Previsto':'Confirmado'
+ frequency()
+ }
+ if(t===6)el.status.value='Previsto'
+ frequency()
+}
 async function commit(items){try{await save({...db,items});modal.close();render()}catch(e){alert('Não foi possível salvar. '+e.message)}}
 let rest=db.items.filter(x=>x.id!==uid)
 if(uid)$('del').onclick=()=>{if(rest.some(x=>x.ref===uid))return alert('Exclua primeiro os aportes no Resumo.');if(confirm('Excluir este registro e todas as suas repetições?'))commit(rest)}
 form.onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(form)),date=f.date,m=date.slice(0,7),kind=+(f.type??t)
+const twice=kind===0&&f.pay==='twice'
+if(twice)f.rec='on'
 if(f.dead<m||f.rec&&f.end&&f.end<m||goal&&uid&&rest.some(x=>x.ref===uid&&x.date<date))return alert('Confira o início, o prazo e as datas dos aportes.')
-let entry={states:i.states,pending:uid?i.pending:f.status==='Previsto',category:kind===5?f.category:undefined,id:uid||crypto.randomUUID(),t:kind,v:Math.round(f.value*100),name:f.title?.trim()||types[kind],date,rec:!!f.rec,end:f.rec?f.end:'',dead:f.dead,start:Math.round((f.start||0)*100),ref:ref||i.ref}
+let entry={payDay:date===i.date?i.payDay:undefined,states:i.states,pending:uid?i.pending:f.status==='Previsto',category:kind===5?f.category:undefined,id:uid||crypto.randomUUID(),t:kind,v:Math.round(f.value*100),name:f.title?.trim()||types[kind],date,rec:!!f.rec,end:f.rec?f.end:'',dead:f.dead,start:Math.round((f.start||0)*100),ref:ref||i.ref}
+if(twice){
+ const day=Number(f.secondDay)
+ if(day<=Number(date.slice(-2)))return alert('O segundo dia deve ser posterior ao primeiro.')
+ const second={...entry,id:crypto.randomUUID(),v:Math.round(f.secondValue*100),name:entry.name+' · 2ª quinzena',pending:f.secondStatus==='Previsto',payDay:day,date:m+'-'+String(dueDay({date:m+'-'+day},m)).padStart(2,'0')}
+ entry.name+=' · 1ª quinzena'
+ rest.push(second)
+}
+if(!uid&&(entry.pending||twice))actualOnly=false
 commit([...rest,entry])}}
 const rememberSlot='nexo:remember:v1'
 function sessionKey(action,record){
